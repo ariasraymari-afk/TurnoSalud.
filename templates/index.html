@@ -1,1 +1,6 @@
-
+{% extends "base.html" %}{% block content %}
+<div class="hero"><div><h1>Panel general</h1><div class="muted">Resumen de la operación de hoy · {{today}}</div></div><a class="btn" href="{{url_for('new_appointment')}}">＋ Registrar cita</a></div>
+<div class="grid"><div class="card"><div class="stat">{{total}}</div><div class="statlabel">Citas de hoy</div></div><div class="card"><div class="stat">{{waiting}}</div><div class="statlabel">Pacientes en espera</div></div><div class="card"><div class="stat">{{urgent}}</div><div class="statlabel">Prioridad alta (niveles 1 y 2)</div></div></div>
+<div class="two"><div class="card"><h2>Accesos rápidos</h2><div class="actions"><a class="btn" href="{{url_for('new_appointment')}}">Agendar cita</a><a class="btn secondary" href="{{url_for('reception')}}">Ir a recepción</a><a class="btn secondary" href="{{url_for('doctor')}}">Vista del médico</a></div></div>
+<div class="card current"><h2>Paciente en consulta</h2>{% if current %}<strong>{{current.full_name}}</strong><p class="muted">{{current.specialty}} · {{urgency[current.urgency][0]}}</p>{% else %}<p class="muted">No hay un paciente en consulta actualmente.</p>{% endif %}</div></div>
+<div class="card"><h2>¿Cómo funciona la priorización?</h2><p class="muted">La cola se ordena primero por nivel de urgencia (1 es el más prioritario) y luego por hora de registro. La prioridad debe ser asignada o validada por personal sanitario capacitado siguiendo el protocolo del centro; el sistema no realiza diagnósticos.</p></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<div class="hero"><div><h1>Registrar una cita</h1><div class="muted">Complete los datos del paciente y de la consulta.</div></div></div><div class="card"><form method="post"><div class="formgrid">
+<div><label>Nombre completo *</label><input name="full_name" required minlength="3" placeholder="Nombre y apellido"></div>
+<div><label>Cédula o identificación *</label><input name="national_id" required placeholder="Identificación del paciente"></div>
+<div><label>Teléfono</label><input name="phone" type="tel" placeholder="809-000-0000"></div>
+<div><label>Especialidad *</label><select name="specialty" required><option value="">Seleccione</option><option>Medicina general</option><option>Neumología</option><option>Cardiología</option><option>Pediatría</option><option>Ginecología</option><option>Dermatología</option><option>Otra</option></select></div>
+<div><label>Fecha *</label><input type="date" name="appointment_date" min="{{today}}" value="{{today}}" required></div>
+<div><label>Hora *</label><input type="time" name="appointment_time" required></div>
+<div class="full"><label>Motivo de consulta</label><textarea name="reason" rows="3" placeholder="Describa brevemente el motivo"></textarea></div>
+</div><p class="muted">La prioridad no la selecciona el paciente. Recepción o personal clínico autorizado la valida según el protocolo de triaje.</p><button class="btn" type="submit">Guardar cita</button></form></div>{% endblock %}
